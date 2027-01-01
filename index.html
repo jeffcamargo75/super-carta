@@ -39,17 +39,16 @@ input,select{width:100%;height:48px;border:0;border-radius:12px;padding:0 14px;b
 .card{background:#fff;color:var(--ink);border-radius:16px;padding:7px;box-shadow:0 8px 0 #00344380;text-align:left}
 .card header{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--g);color:#fff;border-radius:10px 10px 0 0;padding:3px 9px;font-size:13px;font-weight:700;min-height:30px}
 .card header b{font:700 20px/1 "Passion One",Impact,sans-serif}
-.card header i{font-style:normal;background:var(--sun);color:#3a2b00;border-radius:6px;padding:0 6px}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-block:1px solid #06303b30}
 .card h3{font-size:clamp(20px,5.4vw,29px);padding:8px 5px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:8px;width:100%;min-height:44px;padding:3px 8px;border-radius:8px;background:transparent;color:inherit;font-weight:400;font-size:14px;line-height:1.25;border-top:1px solid #06303b1f;text-align:left}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:8px;width:100%;min-height:46px;margin-top:4px;padding:3px 8px;border-radius:8px;background:transparent;color:inherit;font-weight:400;font-size:14px;line-height:1.25;border:0;text-align:left}
 .row b{font-weight:900;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-button.row{background:#e3f6f4;margin-top:4px;border:0;min-height:46px}
+button.row{background:#e3f6f4}
 button.row:hover{background:var(--sun)}
-.row.on{background:#dfe6e8}.row.win{background:var(--sun)}
-.back{display:grid;place-items:center;align-content:center;gap:14px;background:var(--coral);border:8px solid #fff;min-height:100%;color:#fff;text-align:center;font:700 clamp(24px,6vw,38px)/.9 "Passion One",Impact,sans-serif}
+.card div.row{box-shadow:0 -1px #06303b1f}.row.on{background:#dfe6e8}.row.win{background:var(--sun)}
+.back{display:grid;place-items:center;align-content:center;gap:14px;background:#2b3f9e;border:8px solid #fff;color:#fff;text-align:center;font:700 clamp(24px,6vw,38px)/.9 "Passion One",Impact,sans-serif}
 .back svg{width:62%;max-width:170px}
-.super{background:var(--sun)}.super button.row{background:#fff3c4}.super .row.win,.super button.row:hover{background:#fff}
+.super{display:grid;place-items:center;align-content:center;gap:14px;background:var(--sun);border:8px solid #fff;color:#1d2f7a;text-align:center}.super svg{width:72%;max-width:200px;stroke:#1d2f7a}.super h3{font-size:clamp(34px,10vw,58px);line-height:.85;padding:0;overflow:visible}
 .flip{animation:flip .35s ease-out}@keyframes flip{from{transform:scaleX(0)}}
 /* partida */
 #game .wrap{max-width:720px;padding-top:12px}
@@ -59,7 +58,8 @@ button.row:hover{background:var(--sun)}
 .who{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;font-weight:700}
 .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who b{font:700 26px/1 "Passion One",Impact,sans-serif}
 .side{display:flex;flex-direction:column}.side .card{flex:1}
-.tug{height:12px;border-radius:6px;background:var(--coral);margin-top:20px;overflow:hidden}.tug div{height:100%;background:var(--sun);transition:width .4s}
+.life{height:22px;border:3px solid #fff;border-radius:4px;background:#00232d;margin-bottom:12px;display:flex;overflow:hidden;transform:skewX(-14deg)}
+.life div{background:var(--c);transition:width .6s ease-out}.side:first-child .life{justify-content:flex-end}.side:last-child .life{transform:skewX(14deg)}
 .foot{display:flex;justify-content:center;padding-top:16px}.foot button{min-width:min(100%,280px)}
 .warn{background:var(--sun);color:#3a2b00;border-radius:12px;padding:10px 14px;margin:8px 0;font-weight:700}
 .end{display:grid;gap:16px;justify-items:center;text-align:center;padding:12vh 0}.end h2{font-size:clamp(44px,11vw,76px)}
@@ -70,7 +70,7 @@ button.row:hover{background:var(--sun)}
 <main id="home">
  <div class="wrap" id="top">
   <div><h1>Super Carta Países</h1>
-   <p>Trinta e três cartas, cinco números em cada. Escolha o seu ponto forte e tome as cartas do outro.</p>
+   <p>Trinta e dois países e uma Supercarta. Escolha o seu ponto forte e tome as cartas do outro.</p>
    <div class="fields"><div><label for="nick">Seu nome</label><input id="nick" maxlength="20" autocomplete="nickname" placeholder="Jogador"></div>
    <div><label for="mode">Duração</label><select id="mode"><option value="quick">15 rodadas</option><option value="full">Baralho inteiro</option></select></div></div>
    <div class="acts"><button id="create">Convidar pelo WhatsApp</button><button id="solo" class="alt">Jogar contra o computador</button></div></div>
@@ -81,17 +81,17 @@ button.row:hover{background:var(--sun)}
   <li><h3>O baralho tem 33 cartas</h3>São 8 grupos de 4, de 1A a 8D, mais a Supercarta. Um jogador sorteado recebe 17, e quem recebe 16 começa.</li>
   <li><h3>Na sua vez, toque num atributo</h3>O maior valor vence e leva as duas cartas. Quem vence escolhe na rodada seguinte.</li>
   <li><h3>Empatou, acumula</h3>As cartas ficam na mesa e vão para quem vencer a próxima.</li>
-  <li><h3>A Supercarta é a Islândia</h3>Ela vence qualquer carta, menos as de letra A, da 1A à 8A.</li></ol>
+  <li><h3>A Supercarta vence sempre</h3>Ela não é um país. Quando aparece, o dono leva a rodada sem escolher atributo, e ela vai para o monte do outro.</li></ol>
   <small>Números do CIA World Factbook: população estimada para 2024 ou 2025, expectativa de vida em 2024, PIB por paridade de poder de compra de 2024 em dólares de 2021 (Coreia do Sul, 2023). A área da França inclui os territórios ultramarinos.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
-<script src="mqtt.min.js"></script><script src="net.js"></script><script src="cards.js"></script><script src="rules.js"></script>
+<script src="mqtt.min.js"></script><script src="net.js?v=2"></script><script src="cards.js?v=2"></script><script src="rules.js?v=2"></script>
 <script>{
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const nf = n => n.toLocaleString("pt-BR");
 const ATTR = [["Área", v => nf(v) + " km²"], ["População", v => nf(v) + " mi"], ["PIB", v => "US$ " + nf(v) + " bi"], ["Expectativa de vida", v => nf(v) + " anos"], ["Ponto mais alto", v => nf(v) + " m"]];
-const HUE = { 1: "#15803d", 2: "#b4234a", 3: "#1d4ed8", 4: "#6d3fc0", 5: "#a8500a", 6: "#8a5a00", 7: "#c2331f", 8: "#0b7285", S: "#06303b" };
+const HUE = { 1: "#15803d", 2: "#b4234a", 3: "#1d4ed8", 4: "#6d3fc0", 5: "#a8500a", 6: "#8a5a00", 7: "#c2331f", 8: "#0b7285" };
 const GLOBE = `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff26"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50h88M13 27q37 14 74 0M13 73q37-14 74 0M50 6v88"/></svg>`;
 const load = (st, k) => { try { return JSON.parse(st().getItem(k)); } catch { return null; } };
 const save = (st, k, v) => { try { v == null ? st().removeItem(k) : st().setItem(k, JSON.stringify(v)); } catch {} };
@@ -112,9 +112,24 @@ const names = () => [S.hname, S.gname].map(n => String(n || "Jogador").slice(0, 
 
 function cardHtml(i, o = {}) {
   const [code, iso, name, v] = CARDS[i];
-  return `<article class="card ${i === SUPER ? "super" : ""} ${o.flip ? "flip" : ""}" style="--g:${HUE[code[0]]}"><header>${i === SUPER ? "<i>Supercarta</i>" : `<b>${code}</b>`}</header><img src="flags/${iso}.svg" alt=""><h3>${name}</h3>${ATTR.slice(0, o.rows || 5).map(([l, f], a) => {
+  if (i === SUPER) return `<article class="card super ${o.flip ? "flip" : ""}">${GLOBE}<h3>Super<br>Carta</h3></article>`;
+  return `<article class="card ${o.flip ? "flip" : ""}" style="--g:${HUE[code[0]]}"><header><b>${code}</b></header><img src="flags/${iso}.svg" alt=""><h3>${name}</h3>${ATTR.slice(0, o.rows || 5).map(([l, f], a) => {
     const t = o.pick ? "button" : "div";
     return `<${t} class="row ${o.a === a ? (o.win ? "win" : "on") : ""}" ${o.pick ? `id="a${a}" data-a="${a}"` : ""}><span>${l}</span><b>${f(v[a])}</b></${t}>`; }).join("")}</article>`;
+}
+
+// Barras de vida: verde para quem tem mais cartas, vermelho para quem tem menos, amarelo no empate.
+let bars = [50, 50];
+function life(k) {
+  const a = S.d[k].length, b = S.d[1 - k].length;
+  return `<div class="life" aria-hidden="true"><div data-k="${k}" style="width:${bars[k]}%;--c:${a > b ? "#2fd673" : a < b ? "#ff3b30" : "#ffd23f"}"></div></div>`;
+}
+function fillBars() {
+  const els = document.querySelectorAll(".life div");
+  if (!els.length) return;
+  els[0].offsetWidth; // fixa a largura antiga para a mudança aparecer animada
+  bars = S.d.map(d => 100 * d.length / CARDS.length);
+  for (const e of els) e.style.width = bars[+e.dataset.k] + "%";
 }
 
 // ---- rede: cada jogador publica o próprio estado inteiro na presença da sala
@@ -131,7 +146,7 @@ async function open(c) {
 function shut() { opening++; room?.close(); room = null; code = ""; peers = []; online = false; }
 const valid = g => g && typeof g === "object" && typeof g.id === "string" && ["wait", "pick", "show", "end"].includes(g.p) &&
   (g.p === "wait" || (Array.isArray(g.d) && g.d.length === 2 && Array.isArray(g.pot) && [g.t, 0].includes(g.t) && (g.t === 0 || g.t === 1) &&
-   [...g.d.flat(), ...g.pot].every(c => Number.isInteger(c) && c >= 0 && c < CARDS.length) && (g.p === "end" || (g.d[0].length && g.d[1].length)) && (g.p !== "show" || (g.a >= 0 && g.a < 5 && Number.isInteger(g.a)))));
+   [...g.d.flat(), ...g.pot].every(c => Number.isInteger(c) && c >= 0 && c < CARDS.length) && (g.p === "end" || (g.d[0].length && g.d[1].length)) && (g.p !== "show" || ((g.a >= 0 && g.a < 5 && Number.isInteger(g.a)) || g.d.some(d => d[0] === SUPER)))));
 
 function onPeers() {
   if (role === "host") {
@@ -207,15 +222,15 @@ function draw() {
       const key = S.no + "." + S.r + show, flip = flipped !== key; flipped = key;
       const sup = show && S.d.some(d => d[0] === SUPER);
       const title = show ? (S.w < 0 ? "Empate" : S.w === m ? "Você levou a rodada" : esc(n[o]) + " levou a rodada") : sent ? "Comparando…" : mine ? "Sua vez, escolha um atributo" : `Vez de ${esc(n[o])}`;
-      const sub = show ? (S.w < 0 ? "As cartas ficam na mesa para a próxima rodada." : sup ? (S.d[S.w][0] !== SUPER ? `A carta ${CARDS[S.d[S.w][0]][0]} derruba a Supercarta.` : "A Supercarta vence.") : `${ATTR[S.a][0]} decidiu a rodada.`) : pot ? `${pot} cartas acumuladas na mesa.` : `Rodada ${S.r}${S.mode === "quick" ? " de " + QUICK_ROUNDS : ""}`;
+      const sub = show ? (S.w < 0 ? "As cartas ficam na mesa para a próxima rodada." : sup ? (S.d[1 - S.w].length > 1 ? `A Supercarta vence direto e agora vai para ${S.w === m ? "o monte de " + esc(n[o]) : "o seu monte"}.` : "A Supercarta vence direto.") : `${ATTR[S.a][0]} decidiu a rodada.`) : pot ? `${pot} cartas acumuladas na mesa.` : `Rodada ${S.r}${S.mode === "quick" ? " de " + QUICK_ROUNDS : ""}`;
       h = `<div class="bar"><b>${S.mode === "quick" ? "Partida rápida" : "Partida completa"}</b>${quit}</div>${warn}<div class="say" role="status"><h2>${title}</h2><p>${sub}</p></div>
-<div class="duo"><div class="side"><div class="who"><span>Você</span><b>${S.d[m].length}</b></div>${cardHtml(S.d[m][0], { pick: !show && mine && !sent, a: show ? S.a : -1, win: S.w === m, flip: flip && !show })}</div>
-<div class="side"><div class="who"><span>${esc(n[o])}</span><b>${S.d[o].length}</b></div>${show ? cardHtml(S.d[o][0], { a: S.a, win: S.w === o, flip }) : `<div class="card back">${GLOBE}Super Carta</div>`}</div></div>
-<div class="tug" aria-hidden="true"><div style="width:${100 * S.d[m].length / (S.d[0].length + S.d[1].length)}%"></div></div>
+<div class="duo"><div class="side"><div class="who"><span>Você</span><b>${S.d[m].length}</b></div>${life(m)}${cardHtml(S.d[m][0], { pick: !show && mine && !sent, a: show ? S.a : -1, win: S.w === m, flip: flip && !show })}</div>
+<div class="side"><div class="who"><span>${esc(n[o])}</span><b>${S.d[o].length}</b></div>${life(o)}${show ? cardHtml(S.d[o][0], { a: S.a, win: S.w === o, flip }) : `<div class="card back">${GLOBE}Super Carta</div>`}</div></div>
 <div class="foot">${show ? `<button id="go" ${ready ? "disabled" : ""}>${ready ? `Esperando ${esc(n[o])}…` : "Continuar"}</button>` : ""}</div>`;
     }
   }
   $("table").innerHTML = h;
+  if (S && S.d) fillBars();
   const typed = $("nick2"); if (typed && kept != null) typed.value = kept;
   if (foc) $(foc)?.focus({ preventScroll: true });
 }

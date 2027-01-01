@@ -8,14 +8,16 @@ function deal(s) {
   const all = shuffle(CARDS.map((_, i) => i));
   // São 33 cartas: um sorteado recebe 17, e quem recebeu 16 começa escolhendo.
   const extra = Math.random() < .5 ? 0 : 1, cut = extra ? 16 : 17;
-  return { ...s, no: (s.no || 0) + 1, d: [all.slice(0, cut), all.slice(cut)], pot: [], t: 1 - extra, r: 1, p: "pick", a: null, w: null };
+  return superFirst({ ...s, no: (s.no || 0) + 1, d: [all.slice(0, cut), all.slice(cut)], pot: [], t: 1 - extra, r: 1, p: "pick", a: null, w: null });
 }
 function duel(c0, c1, a) {
-  const superBeats = o => CARDS[o][0][1] !== "A";
-  if (c0 === SUPER) return superBeats(c1) ? 0 : 1;
-  if (c1 === SUPER) return superBeats(c0) ? 1 : 0;
   const x = CARDS[c0][3][a], y = CARDS[c1][3][a];
   return x === y ? -1 : x > y ? 0 : 1;
+}
+// Se a Supercarta está no topo de um dos montes, quem a tem vence a rodada sem escolher atributo.
+function superFirst(s) {
+  const own = s.d.findIndex(d => d[0] === SUPER);
+  return own < 0 ? s : { ...s, p: "show", a: null, w: own };
 }
 function pick(s, who, a) {
   if (s.p !== "pick" || s.t !== who || !Number.isInteger(a) || a < 0 || a > 4) return s;
@@ -23,13 +25,15 @@ function pick(s, who, a) {
 }
 function next(s) {
   if (s.p !== "show") return s;
-  const d = s.d.map(x => x.slice(1)), won = [s.d[0][0], s.d[1][0], ...s.pot];
+  const d = s.d.map(x => x.slice(1)); let won = [s.d[0][0], s.d[1][0], ...s.pot];
   let pot = won, t = s.t;
+  // Depois de vencer, a Supercarta vai para o fim do monte do adversário. Se ficasse com o dono, ele nunca perderia o jogo.
+  if (won.includes(SUPER) && d[1 - s.w].length) { won = won.filter(c => c !== SUPER); d[1 - s.w].push(SUPER); }
   if (s.w >= 0) { d[s.w].push(...shuffle(won)); pot = []; t = s.w; }
   const n = { ...s, d, pot, t, r: s.r + 1, p: "pick", a: null, w: null };
   if (!d[0].length || !d[1].length || (s.mode === "quick" && s.r >= QUICK_ROUNDS))
     return { ...n, r: s.r, p: "end", w: Math.sign(d[0].length - d[1].length) === 0 ? -1 : d[0].length > d[1].length ? 0 : 1 };
-  return n;
+  return superFirst(n);
 }
 // O computador escolhe o atributo em que a carta dele supera mais cartas do baralho, e às vezes erra.
 function botPick(card) {

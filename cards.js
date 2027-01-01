@@ -33,7 +33,7 @@ const CARDS = [
   ["8B", "nz", "Nova Zelândia", [268838, 5.2, 257, 82.9, 3724]],
   ["8C", "id", "Indonésia", [1904569, 283.6, 4102, 73.6, 4884]],
   ["8D", "tr", "Turquia", [783562, 84.6, 3018, 76.7, 5137]],
-  ["S", "is", "Islândia", [103000, 0.4, 27, 84.0, 2110]]
+  ["S", "", "Supercarta", []]
 ];
-// A 33ª carta, a Supercarta, vence todas, menos as de letra A (1A, 2A … 8A).
+// A 33ª carta, a Supercarta, não é um país: vence qualquer carta, sem escolher atributo.
 const SUPER = CARDS.length - 1;
