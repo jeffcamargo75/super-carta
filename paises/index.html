@@ -260,8 +260,8 @@ function draw() {
       const won = S.w === m, tie = S.w < 0, isNew = endSeen !== S.id + S.no, out = !S.d[0].length || !S.d[1].length;
       if (isNew) { endSeen = S.id + S.no; endAt = Date.now() + 2000; }
       const bar = k => `<div class="side"><div class="who"><span>${k === m ? "Você" : esc(n[o])}</span><b>${S.d[k].length}</b></div>${life(k)}</div>`;
-      h = `<div class="rays ${tie ? "even" : won ? "won" : "gone"}" aria-hidden="true"></div><div class="bar"><span></span>${quit}</div>${warn}<div class="ko ${tie ? "even" : won ? "won" : "gone"} ${isNew ? "new" : ""}"><div class="call" aria-hidden="true">${out ? "K.O." : "Tempo!"}</div>
-<div class="duo">${bar(m)}${bar(o)}</div><h2 role="status">${tie ? "Empate" : `<span>Você</span> <span>${won ? "venceu" : "perdeu"}</span>`}</h2>
+      h = `<div class="rays ${tie ? "even" : won ? "won" : "gone"}" aria-hidden="true"></div><div class="bar"><span></span>${quit}</div>${warn}<div class="ko ${tie ? "even" : won ? "won" : "gone"} ${isNew ? "new" : ""}"><div class="call" aria-hidden="true">${out ? "K.O." : "Time over"}</div>
+<div class="duo">${bar(m)}${bar(o)}</div><h2 role="status" ${tie ? "" : `lang="en"`}>${tie ? "Empate" : `<span>You</span> <span>${won ? "win!" : "lose!"}</span>`}</h2>
 <p class="panel late">${tie ? "Os dois terminaram com o mesmo número de cartas." : `${won ? "Você" : esc(n[o])} venceu ${out ? "levando o baralho inteiro" : "por ter mais cartas no fim"}, em ${S.r} rodadas.`}</p>
 ${won || tie ? "" : `<p class="cont late">Continua? <b id="cd">${count()}</b></p>`}<button id="go" class="late" ${asked ? "disabled" : ""}>${asked ? "Começando…" : won || tie ? "Jogar de novo" : "Pedir revanche"}</button></div>`;
     } else {
