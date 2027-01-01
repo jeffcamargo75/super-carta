@@ -23,7 +23,7 @@ button:disabled{opacity:.55;cursor:default}
 .wrap{max-width:1080px;margin:auto;padding:24px max(16px,4vw)}
 #top{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 h1{font-size:clamp(44px,7vw,76px)}
-#top h1{margin-bottom:22px}
+#top h1{margin-bottom:22px}a.temas{display:block;width:max-content;margin:8px auto 0;padding:10px;color:#fff;font-weight:700}
 .fan{position:relative;height:clamp(290px,40vw,430px)}
 .fan .card{position:absolute;left:50%;top:6%;width:min(210px,50%);margin-left:calc(min(210px,50%)/-2);transform-origin:50% 130%}
 .fan .card:nth-child(1){transform:rotate(-17deg)}.fan .card:nth-child(2){transform:rotate(17deg)}
@@ -87,7 +87,7 @@ button.row:hover{background:var(--sun)}
   <div><h1>Super Carta Países</h1>
    <div class="fields"><div><label for="nick">Seu nome</label><input id="nick" maxlength="20" autocomplete="nickname" placeholder="Jogador"></div>
    <div><label for="mode">Duração</label><select id="mode"><option value="quick">15 rodadas</option><option value="full">Baralho inteiro</option></select></div></div>
-   <div class="acts"><button id="create">Jogar online</button><button id="solo" class="alt">Jogar contra o computador</button></div></div>
+   <div class="acts"><button id="create">Jogar online</button><button id="solo" class="alt">Jogar contra o computador</button></div><a class="temas" href="../">Trocar de tema</a></div>
   <div class="fan" id="fan" aria-hidden="true"></div>
  </div>
  <section id="how"><div class="wrap"><h2>Como jogar</h2><ol>
