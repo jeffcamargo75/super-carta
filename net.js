@@ -1,7 +1,7 @@
 // Conexão entre os dois navegadores, sem servidor próprio e sem conta.
 // Cada aba publica o próprio estado inteiro em retransmissores MQTT públicos. Tudo vai cifrado (AES-GCM)
 // com uma chave tirada do código da partida, que só existe no link do convite.
-const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
+const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://test.mosquitto.org:8081/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
 const BEAT = 3000, GONE = 11000;
 
 async function connect(code, onPeers, onLink) {
@@ -24,7 +24,7 @@ async function connect(code, onPeers, onLink) {
     try { m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, key, raw.slice(12)))); } catch { return; }
     if (closed || !m || m.id === id || typeof m.n !== "number") return;
     const o = others.get(m.id);
-    if (o && m.n <= o.n) return; // repetida ou atrasada: os dois retransmissores entregam a mesma mensagem
+    if (o && m.n <= o.n) return; // repetida ou atrasada: os retransmissores entregam a mesma mensagem
     others.set(m.id, { n: m.n, p: m.p && typeof m.p === "object" ? m.p : {}, at: Date.now() });
     if (!o) send();
     tell();
