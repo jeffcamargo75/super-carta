@@ -8,7 +8,7 @@ function deal(s) {
   const all = shuffle(CARDS.map((_, i) => i));
   // São 33 cartas: um sorteado recebe 17, e quem recebeu 16 começa escolhendo.
   const extra = Math.random() < .5 ? 0 : 1, cut = extra ? 16 : 17;
-  return superFirst({ ...s, no: (s.no || 0) + 1, d: [all.slice(0, cut), all.slice(cut)], pot: [], t: 1 - extra, r: 1, p: "pick", a: null, w: null });
+  return superFirst({ ...s, no: (s.no || 0) + 1, d: [all.slice(0, cut), all.slice(cut)], pot: [], t: 1 - extra, r: 1, p: "pick", a: null, w: null, tb: null });
 }
 function duel(c0, c1, a) {
   const x = CARDS[c0][3][a], y = CARDS[c1][3][a];
@@ -30,10 +30,12 @@ function next(s) {
   // Depois de vencer, a Supercarta vai para o fim do monte do adversário. Se ficasse com o dono, ele nunca perderia o jogo.
   if (won.includes(SUPER) && d[1 - s.w].length) { won = won.filter(c => c !== SUPER); d[1 - s.w].push(SUPER); }
   if (s.w >= 0) { d[s.w].push(...shuffle(won)); pot = []; t = s.w; }
-  const n = { ...s, d, pot, t, r: s.r + 1, p: "pick", a: null, w: null };
-  if (!d[0].length || !d[1].length || (s.mode === "quick" && s.r >= QUICK_ROUNDS))
+  const n = { ...s, d, pot, t, r: s.r + 1, p: "pick", a: null, w: null, tb: s.w < 0 ? s.a : null };
+  if (!d[0].length || !d[1].length || (s.mode === "quick" && s.r >= QUICK_ROUNDS && s.w >= 0))
     return { ...n, r: s.r, p: "end", w: Math.sign(d[0].length - d[1].length) === 0 ? -1 : d[0].length > d[1].length ? 0 : 1 };
-  return superFirst(n);
+  // Depois de um empate, a próxima carta disputa o mesmo atributo, sem nova escolha.
+  const f = superFirst(n);
+  return f.p === "pick" && f.tb !== null ? pick(f, f.t, f.tb) : f;
 }
 // O computador escolhe o atributo em que a carta dele supera mais cartas do baralho, e às vezes erra.
 function botPick(card) {

@@ -1,6 +1,6 @@
 // Conexão entre os dois navegadores, sem servidor próprio e sem conta.
 // Cada aba publica o próprio estado inteiro em retransmissores MQTT públicos. Tudo vai cifrado (AES-GCM)
-// com uma chave tirada do código da partida, que só existe no link do convite.
+// com uma chave tirada do nome da mesa. Como este código é público, a cifra só afasta curiosos dos retransmissores.
 const BROKERS = ["wss://broker.emqx.io:8084/mqtt", "wss://test.mosquitto.org:8081/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
 const BEAT = 3000, GONE = 11000;
 
