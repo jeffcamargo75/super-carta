@@ -4,14 +4,14 @@
 <meta name="description" content="Jogo de cartas para duas pessoas, cada uma no seu celular. Escolha o tema.">
 <meta property="og:title" content="Super Carta"><meta property="og:description" content="Escolha o tema e jogue online, sem conta.">
 <meta property="og:image" content="https://jeffcamargo75.github.io/super-carta/paises/convite.png">
-<link rel="icon" href="paises/flags/br.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="emblema.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Passion+One:wght@700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:#00647a;color:#fff;color-scheme:light;font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
-main{max-width:900px;margin:auto;padding:36px max(16px,4vw)}
+main{max-width:900px;margin:auto;padding:20px max(16px,4vw)}
 h1,h2{font-family:"Passion One",Impact,sans-serif;line-height:1;margin:0}
-h1{font-size:clamp(52px,13vw,92px)}main>p{font-size:19px;margin:8px 0 26px}
+h1 img{display:block;width:min(64vw,270px);margin:auto}main>p{font-size:19px;margin:10px 0 20px;text-align:center}
 #temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40vw,230px),1fr));gap:16px}
 .tema{display:flex;flex-direction:column;background:#fff;color:#06303b;border-radius:16px;padding:10px;text-decoration:none;box-shadow:0 8px 0 #00344380;transition:transform .15s}
 .tema:hover{transform:translateY(-4px)}.tema:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
@@ -20,7 +20,7 @@ h1{font-size:clamp(52px,13vw,92px)}main>p{font-size:19px;margin:8px 0 26px}
 .breve{display:grid;place-content:center;min-height:220px;border:8px solid #fff;border-radius:16px;background:#2b3f9e;box-shadow:0 8px 0 #00344380;text-align:center;font:700 26px/1 "Passion One",Impact,sans-serif;padding:10px}
 @media(prefers-reduced-motion:reduce){.tema{transition:none}}
 </style></head><body><main>
-<h1>Super Carta</h1><p>Escolha o tema</p>
+<h1><img src="logo.svg" alt="Super Carta"></h1><p>Escolha o tema</p>
 <div id="temas"></div>
 </main><script>
 // Um tema novo ganha uma pasta própria e uma linha aqui: [pasta, nome, resumo, imagem dentro da pasta]
