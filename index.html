@@ -11,7 +11,7 @@
 body{margin:0;min-height:100vh;background:#00647a;color:#fff;color-scheme:light;font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
 main{max-width:900px;margin:auto;padding:20px max(16px,4vw)}
 h1,h2{font-family:"Passion One",Impact,sans-serif;line-height:1;margin:0}
-h1 img{display:block;width:min(64vw,270px);margin:auto}main>p{font-size:19px;margin:10px 0 20px;text-align:center}
+h1 img{display:block;width:min(64vw,270px);margin:auto}h1{margin-bottom:24px}
 #temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40vw,230px),1fr));gap:16px}
 .tema{display:flex;flex-direction:column;background:#fff;color:#06303b;border-radius:16px;padding:10px;text-decoration:none;box-shadow:0 8px 0 #00344380;transition:transform .15s}
 .tema:hover{transform:translateY(-4px)}.tema:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
@@ -20,14 +20,15 @@ h1 img{display:block;width:min(64vw,270px);margin:auto}main>p{font-size:19px;mar
 .breve{display:grid;place-content:center;min-height:220px;border:8px solid #fff;border-radius:16px;background:#2b3f9e;box-shadow:0 8px 0 #00344380;text-align:center;font:700 26px/1 "Passion One",Impact,sans-serif;padding:10px}
 @media(prefers-reduced-motion:reduce){.tema{transition:none}}
 </style></head><body><main>
-<h1><img src="logo.svg" alt="Super Carta"></h1><p>Escolha o tema</p>
+<h1><img src="logo.svg" alt="Super Carta"></h1>
 <div id="temas"></div>
 </main><script>
-// Um tema novo ganha uma pasta própria e uma linha aqui: [pasta, nome, resumo, imagem dentro da pasta]
+// Um tema novo ganha uma pasta própria e uma linha aqui: [pasta, nome, descrição, imagem dentro da pasta]
+// A descrição é curta e fala do tema, não do jogo nem do baralho. Deixe "" para não mostrar nenhuma.
 const TEMAS = [
-  ["paises", "Países", "32 países e a Supercarta", "flags/br.svg"],
-  ["consoles", "Consoles antigos", "32 jogos clássicos e a Supercarta", "img/3d.png"],
-  ["cidades", "Cidades", "32 capitais do mundo e a Supercarta", "img/7b.png"],
+  ["paises", "Países", "Países do mundo todo", "flags/br.svg"],
+  ["consoles", "Consoles", "Atari, Nintendo, Master System, Mega Drive e PlayStation", "img/3d.png"],
+  ["cidades", "Cidades", "Capitais do mundo todo", "img/7b.png"],
 ];
-document.getElementById("temas").innerHTML = TEMAS.map(([p, n, r, i]) => `<a class="tema" href="${p}/"><img src="${p}/${i}" alt=""><h2>${n}</h2><p>${r}</p></a>`).join("") + `<div class="breve">Mais temas<br>em breve</div>`;
+document.getElementById("temas").innerHTML = TEMAS.map(([p, n, r, i]) => `<a class="tema" href="${p}/"><img src="${p}/${i}" alt=""><h2>${n}</h2>${r ? `<p>${r}</p>` : ""}</a>`).join("") + `<div class="breve">Mais temas<br>em breve</div>`;
 </script></body></html>
