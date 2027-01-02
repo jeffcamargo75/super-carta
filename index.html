@@ -13,7 +13,8 @@ main{max-width:900px;margin:auto;padding:20px max(16px,4vw)}
 h1,h2{font-family:"Passion One",Impact,sans-serif;line-height:1;margin:0}
 h1 img{display:block;width:min(64vw,270px);margin:auto}h1{margin-bottom:24px}
 #temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(40vw,230px),1fr));gap:16px}
-.tema{display:flex;flex-direction:column;background:#fff;color:#06303b;border-radius:16px;padding:10px;text-decoration:none;box-shadow:0 8px 0 #00344380;transition:transform .15s}
+.sinal{position:absolute;z-index:1;top:18px;right:18px;background:#ffd23f;color:#3a2b00;border-radius:8px;padding:4px 10px;font-size:15px}.sinal:empty{display:none}.ocupado img{opacity:.45}
+.tema{position:relative;display:flex;flex-direction:column;background:#fff;color:#06303b;border-radius:16px;padding:10px;text-decoration:none;box-shadow:0 8px 0 #00344380;transition:transform .15s}
 .tema:hover{transform:translateY(-4px)}.tema:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .tema img{display:block;width:100%;aspect-ratio:4/3;border:1px solid #06303b}
 .tema h2{font-size:30px;padding:12px 4px 0}.tema p{margin:2px 4px 6px;font-size:15px}
@@ -22,13 +23,19 @@ h1 img{display:block;width:min(64vw,270px);margin:auto}h1{margin-bottom:24px}
 </style></head><body><main>
 <h1><img src="logo.svg" alt="Super Carta"></h1>
 <div id="temas"></div>
-</main><script>
-// Um tema novo ganha uma pasta própria e uma linha aqui: [pasta, nome, descrição, imagem dentro da pasta]
+</main><script src="paises/mqtt.min.js"></script><script src="paises/net.js?v=5"></script><script>
+// Um tema novo ganha uma pasta própria e uma linha aqui: [pasta, nome, descrição, imagem dentro da pasta, MESA do tema]
 // A descrição é curta e fala do tema, não do jogo nem do baralho. Deixe "" para não mostrar nenhuma.
 const TEMAS = [
-  ["paises", "Países", "Países do mundo todo", "flags/br.svg"],
-  ["consoles", "Consoles", "Atari, Nintendo, Master System, Mega Drive e PlayStation", "img/3d.png"],
-  ["cidades", "Cidades", "Capitais do mundo todo", "img/7b.png"],
+  ["paises", "Países", "Países do mundo todo", "flags/br.svg", "paises-7h2kq9vmx4tz"],
+  ["consoles", "Consoles", "Atari, Nintendo, Master System, Mega Drive e PlayStation", "img/3d.png", "consoles-q8w3nd5rj6yc"],
+  ["cidades", "Cidades", "Capitais do mundo todo", "img/7b.png", "cidades-m4t8xk2vq7nz"],
 ];
-document.getElementById("temas").innerHTML = TEMAS.map(([p, n, r, i]) => `<a class="tema" href="${p}/"><img src="${p}/${i}" alt=""><h2>${n}</h2>${r ? `<p>${r}</p>` : ""}</a>`).join("") + `<div class="breve">Mais temas<br>em breve</div>`;
+document.getElementById("temas").innerHTML = TEMAS.map(([p, n, r, i]) => `<a class="tema" href="${p}/"><b class="sinal" role="status"></b><img src="${p}/${i}" alt=""><h2>${n}</h2>${r ? `<p>${r}</p>` : ""}</a>`).join("") + `<div class="breve">Mais temas<br>em breve</div>`;
+// Etiqueta em cada tema com duas pessoas jogando. O aparelho de quem joga vê "Sua partida" e pode voltar.
+let eu; try { eu = JSON.parse(localStorage.getItem("aparelho")); } catch {}
+watch(TEMAS.map(t => t[4]), mesas => TEMAS.forEach((t, i) => {
+  const par = mesas[t[4]], el = document.querySelectorAll(".sinal")[i], txt = !par ? "" : par.includes(eu) ? "Sua partida" : "Ocupado";
+  if (el.textContent !== txt) { el.textContent = txt; el.parentNode.classList.toggle("ocupado", txt === "Ocupado"); }
+}));
 </script></body></html>

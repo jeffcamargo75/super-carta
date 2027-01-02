@@ -14,3 +14,7 @@ Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [M
 `consoles/` abre em https://jeffcamargo75.github.io/super-carta/consoles/ e usa a mesma conexão (`../paises/net.js` e `../paises/mqtt.min.js`). Tem cartas, regras e telas próprias: são quatro atributos, e no ano vence o jogo mais antigo. As fontes dos números estão em `consoles/cards.js`. Os desenhos em `consoles/img/` são originais, gerados por `consoles/art.py`.
 
 `cidades/` abre em https://jeffcamargo75.github.io/super-carta/cidades/ e traz as capitais dos 32 países do tema Países. Usa a conexão e as regras de `../paises/` (`net.js`, `mqtt.min.js` e `rules.js`): mudar as regras lá muda também aqui. As fontes dos números estão em `cidades/cards.js`, e os desenhos são originais, gerados por `cidades/art.py`.
+
+## Tema novo
+
+Uma pasta com `cards.js`, os desenhos e um `index.html` copiado de `cidades/`. A tela e a partida são comuns (`paises/jogo.js`): a página só chama `jogo({...})` com nome, `MESA` e `GAME` próprios, atributos e imagens. Depois, uma linha em `TEMAS` no `index.html` da raiz, com a mesma `MESA`. Com duas pessoas jogando, a mesa fica trancada e o menu mostra "Ocupado"; os prazos estão no começo de `jogo.js`.
