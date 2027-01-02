@@ -34,7 +34,7 @@ const CARDS = [
   ["7C", "Índia", "Nova Délhi", [30291, 210, 25.2, 774, 3188]],
   ["7D", "Coreia do Sul", "Seul", [9963, 33, 12.8, 1418, 4177]],
   ["8A", "Austrália", "Camberra", [457, 605, 13.7, 580, 3923]],
-  ["8B", "Nova Zelândia", "Wellington", [415, 10, 13.1, 1319, 4591]],
+  ["8B", "Rússia", "Moscou", [12538, 124, 6.3, 713, 6200]],
   ["8C", "Indonésia", "Jacarta", [10770, 8, 28.2, 1933, 691]],
   ["8D", "Turquia", "Ancara", [5118, 938, 12.6, 414, 4439]],
   ["S", "", "Supercarta", []]

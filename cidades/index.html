@@ -114,14 +114,14 @@ button.row:hover{background:var(--sun)}
   <small>As cidades são as capitais dos países do tema Países. População da região urbana em 2020, pela ONU. Altitude, temperatura média e chuva: Wikipédia em inglês, consultada em janeiro de 2027, com médias de 1991 a 2020 na maioria das cidades. Distância do Equador calculada pela latitude. Na África do Sul, que tem três capitais, vale Pretória, sede do governo.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
-<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="../paises/rules.js?v=7"></script>
+<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=2"></script><script src="../paises/rules.js?v=7"></script>
 <script src="../paises/jogo.js?v=2"></script>
 <script>
 const nf = n => n.toLocaleString("pt-BR");
 const pop = v => v < 1000 ? nf(v) + " mil" : nf(Math.round(v / 100) / 10) + " mi";
 jogo({
   nome: "Cidades", MESA: "cidades-m4t8xk2vq7nz", GAME: "partida-cidades", // mesa própria do tema; a MESA também vai no menu (index.html da raiz)
-  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png`, long: n => n.length > 14, fan: ["4B", "7B", "1A"],
+  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png?v=2`, long: n => n.length > 14, fan: ["4B", "7B", "1A"],
   ATTR: [["População", pop], ["Altitude", v => nf(v) + " m"], ["Temperatura média", v => nf(v) + " °C"], ["Chuva por ano", v => nf(v) + " mm"], ["Distância do Equador", v => nf(v) + " km"]],
   IN: ["na população", "na altitude", "na temperatura média", "na chuva por ano", "na distância do Equador"],
   GLOBE: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="70" cy="24" r="12" fill="#ffd23f"/><path d="M8 88V50h20v38zM30 88V28h18v60zM72 88V46h20v42z" fill="#e3e9f6"/><path d="M50 88V40l10-12 10 12v48z" fill="#ff5d47"/><path d="M14 58h8M14 68h8M14 78h8M35 38h8M35 50h8M35 62h8M35 74h8M56 50h8M56 62h8M56 74h8M78 56h8M78 68h8M78 78h8" stroke="#33415f" stroke-width="4"/><path d="M4 90h92" stroke="#fff" stroke-width="4"/></svg>`,
