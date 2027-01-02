@@ -3,7 +3,7 @@
 <title>Super Carta Heróis DC</title>
 <meta name="description" content="Jogo de cartas de heróis da DC para duas pessoas, cada uma no seu celular.">
 <meta property="og:title" content="Super Carta Heróis DC"><meta property="og:description" content="Toque para jogar comigo. Não precisa de conta.">
-<meta property="og:type" content="website"><meta property="og:image" content="https://jeffcamargo75.github.io/super-carta/dc/convite.png">
+<meta property="og:type" content="website"><meta property="og:image" content="https://jeffcamargo75.github.io/super-carta/dc/convite.png?v=2">
 <link rel="icon" href="../emblema.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;900&family=Passion+One:wght@400;700&display=swap">
 <style>
@@ -120,7 +120,7 @@ button.row:hover{background:var(--sun)}
 const nota = v => v + " de 100";
 jogo({
   nome: "Heróis DC", MESA: "dc-r5x9hw2kc7tb", GAME: "partida-dc", // mesa própria do tema; a MESA também vai no menu (index.html da raiz)
-  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png`, long: n => n.length > 12, fan: ["2B", "4D", "2A"],
+  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png?v=2`, long: n => n.length > 12, fan: ["1B", "1D", "1A"],
   ATTR: [["Força", nota], ["Velocidade", nota], ["Inteligência", nota], ["Luta", nota], ["Estreia (novo vence)", v => v]],
   IN: ["na força", "na velocidade", "na inteligência", "na luta", "no ano de estreia"],
   decidiu: a => `${["A força", "A velocidade", "A inteligência", "A luta", "O ano de estreia"][a]} decidiu a rodada.`,

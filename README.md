@@ -15,7 +15,7 @@ Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [M
 
 `cidades/` abre em https://jeffcamargo75.github.io/super-carta/cidades/ e traz as capitais dos 32 países do tema Países. Usa a conexão e as regras de `../paises/` (`net.js`, `mqtt.min.js` e `rules.js`): mudar as regras lá muda também aqui. As fontes dos números estão em `cidades/cards.js`, e os desenhos são originais, gerados por `cidades/art.py`.
 
-`dc/` abre em https://jeffcamargo75.github.io/super-carta/dc/ e traz 32 heróis da DC. Usa a conexão, as regras e a partida de `../paises/`. As fontes dos números estão em `dc/cards.js`. Os desenhos são originais, gerados por `dc/art.py`: objetos e lugares que lembram cada herói, sem logos, uniformes ou arte oficial.
+`dc/` abre em https://jeffcamargo75.github.io/super-carta/dc/ e traz 32 heróis da DC. Usa a conexão, as regras e a partida de `../paises/`. As fontes dos números estão em `dc/cards.js`. Os desenhos são originais, gerados por `dc/art.py`: um ícone por herói, nas cores que ele usa, sem logos, uniformes ou arte oficial. O estilo dos ícones (fundo de raios e contorno) é comum e fica em `consoles/icone.py`.
 
 `marvel/` abre em https://jeffcamargo75.github.io/super-carta/marvel/ e traz 32 heróis. Usa a conexão, as regras e a partida de `../paises/`. As notas são estimativas não oficiais, com as fontes em `marvel/cards.js`, e os desenhos são originais, gerados por `marvel/art.py`, sem rosto, uniforme, logo ou arte oficial. Jogo de fã, sem ligação com a Marvel.
 
