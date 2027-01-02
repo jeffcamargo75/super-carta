@@ -37,9 +37,9 @@ function next(s) {
   const f = superFirst(n);
   return f.p === "pick" && f.tb !== null ? pick(f, f.t, f.tb) : f;
 }
-// O computador escolhe o atributo em que a carta dele supera mais cartas do baralho, e às vezes erra.
+// O computador acerta o melhor atributo da carta dele em cerca de um terço das vezes; no resto, sorteia.
 function botPick(card) {
-  if (Math.random() < .25) return Math.floor(Math.random() * 5);
+  if (Math.random() < .65) return Math.floor(Math.random() * 5);
   const score = [0, 1, 2, 3, 4].map(a => CARDS.filter(c => c[3][a] < CARDS[card][3][a]).length);
   return score.indexOf(Math.max(...score));
 }
