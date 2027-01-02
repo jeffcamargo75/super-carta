@@ -111,7 +111,7 @@ button.row:hover{background:var(--sun)}
   <li><h3>Na sua vez, toque num atributo</h3>O maior valor vence e leva as duas cartas. No ano de estreia, ganha o herói mais novo. Quem vence escolhe na rodada seguinte.</li>
   <li><h3>Empatou, acumula</h3>As cartas ficam na mesa, e as próximas duas disputam o mesmo atributo. Quem vencer leva tudo.</li>
   <li><h3>A Supercarta só perde para a letra A</h3>Ela não é um herói. Quando aparece, ninguém escolhe atributo: ela vence todas as cartas, menos as de 1A a 8A. Quem vence a rodada fica com ela.</li></ol>
-  <small>Força, velocidade, inteligência e luta são notas de 0 a 100 estimadas, não oficiais, do banco público <a href="https://github.com/akabab/superhero-api" style="color:inherit">superhero-api</a>, consultado em janeiro de 2027. O ano de estreia é o da primeira aparição nos quadrinhos, pela Wikipédia em inglês. Homem-Formiga é Scott Lang, e Capitã Marvel é Carol Danvers. Jogo de fã, sem ligação com a Marvel: os nomes pertencem aos donos, e os desenhos são próprios.</small></div></section>
+  <small>Força, velocidade, inteligência e luta são notas de 0 a 100 estimadas, não oficiais, do banco público <a href="https://github.com/akabab/superhero-api" style="color:inherit">superhero-api</a>, consultado em janeiro de 2027. O ano de estreia é o da primeira aparição nos quadrinhos, pela Wikipédia em inglês. Homem-Formiga é Scott Lang, e Capitã Marvel é Carol Danvers. Jogo de fã, sem ligação com a Marvel: os nomes pertencem aos donos, e os ícones são próprios.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
 <script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="../paises/rules.js?v=7"></script>
@@ -120,7 +120,7 @@ button.row:hover{background:var(--sun)}
 const n = v => String(v);
 jogo({
   nome: "Marvel", MESA: "marvel-h7c3wq9xk5rp", GAME: "partida-marvel", // mesa própria do tema; a MESA também vai no menu (index.html da raiz)
-  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png`, long: n => n.length > 11, fan: ["4D", "8A", "1B"],
+  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png?v=2`, long: n => n.length > 11, fan: ["1B", "4A", "1C"],
   ATTR: [["Força", n], ["Velocidade", n], ["Inteligência", n], ["Luta", n], ["Ano de estreia", n]],
   IN: ["na força", "na velocidade", "na inteligência", "na luta", "no ano de estreia"],
   GLOBE: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l10 18 20-8-4 21 21 5-17 14 13 17-22 1-1 22-19-11-15 16-6-21-22 4 9-20L1 50l20-10-9-20 22 3z" fill="#ffd23f"/><path d="M56 16L30 54h16l-6 32 30-42H53z" fill="#fff" stroke="#6b1a2a" stroke-width="5" stroke-linejoin="round"/></svg>`,

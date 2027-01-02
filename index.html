@@ -31,7 +31,7 @@ const TEMAS = [
   ["consoles", "Consoles", "Atari, Nintendo, Master System, Mega Drive e PlayStation", "img/3d.png?v=2", "consoles-q8w3nd5rj6yc"],
   ["cidades", "Cidades", "Capitais do mundo todo", "img/7b.png", "cidades-m4t8xk2vq7nz"],
   ["dc", "Heróis DC", "Liga da Justiça, Jovens Titãs e família do Batman", "img/1a.png?v=2", "dc-r5x9hw2kc7tb"],
-  ["marvel", "Heróis Marvel", "Vingadores, X-Men, Quarteto Fantástico e Guardiões da Galáxia", "img/1b.png", "marvel-h7c3wq9xk5rp"],
+  ["marvel", "Heróis Marvel", "Vingadores, X-Men, Quarteto Fantástico e Guardiões da Galáxia", "img/1c.png?v=2", "marvel-h7c3wq9xk5rp"],
 ];
 document.getElementById("temas").innerHTML = TEMAS.map(([p, n, r, i]) => `<a class="tema" href="${p}/"><b class="sinal" role="status"></b><img src="${p}/${i}" alt=""><h2>${n}</h2>${r ? `<p>${r}</p>` : ""}</a>`).join("") + `<div class="breve">Mais temas<br>em breve</div>`;
 // Etiqueta em cada tema com duas pessoas jogando. O aparelho de quem joga vê "Sua partida" e pode voltar.
