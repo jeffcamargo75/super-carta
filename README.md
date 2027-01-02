@@ -17,6 +17,8 @@ Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [M
 
 `dc/` abre em https://jeffcamargo75.github.io/super-carta/dc/ e traz 32 heróis da DC. Usa a conexão, as regras e a partida de `../paises/`. As fontes dos números estão em `dc/cards.js`. Os desenhos são originais, gerados por `dc/art.py`: objetos e lugares que lembram cada herói, sem logos, uniformes ou arte oficial.
 
+`marvel/` abre em https://jeffcamargo75.github.io/super-carta/marvel/ e traz 32 heróis. Usa a conexão, as regras e a partida de `../paises/`. As notas são estimativas não oficiais, com as fontes em `marvel/cards.js`, e os desenhos são originais, gerados por `marvel/art.py`, sem rosto, uniforme, logo ou arte oficial. Jogo de fã, sem ligação com a Marvel.
+
 ## Tema novo
 
 Uma pasta com `cards.js`, os desenhos e um `index.html` copiado de `cidades/`. A tela e a partida são comuns (`paises/jogo.js`): a página só chama `jogo({...})` com nome, `MESA` e `GAME` próprios, atributos e imagens. Depois, uma linha em `TEMAS` no `index.html` da raiz, com a mesma `MESA`. Com duas pessoas jogando, a mesa fica trancada e o menu mostra "Ocupado"; os prazos estão no começo de `jogo.js`.
