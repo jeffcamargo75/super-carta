@@ -120,7 +120,7 @@ const nf = n => n.toLocaleString("pt-BR");
 const size = k => k < 1024 ? nf(k) + " KB" : nf(Math.round(k / 102.4) / 10) + " MB";
 jogo({
   nome: "Consoles", MESA: "consoles-q8w3nd5rj6yc", GAME: "partida-consoles", // mesa própria do tema; a MESA também vai no menu (index.html da raiz)
-  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png`, fan: ["4A", "2A", "3D"],
+  tag: c => c[1], img: c => `img/${c[0].toLowerCase()}.png?v=2`, fan: ["4A", "2A", "3D"],
   decidiu: a => `${["O ano", "O tamanho do jogo", "A nota da crítica", "Os votos dos jogadores"][a]} ${a === 3 ? "decidiram" : "decidiu"} a rodada.`,
   ATTR: [["Ano (antigo vence)", v => v], ["Tamanho do jogo", size], ["Nota da crítica", v => nf(v) + " de 100"], ["Votos dos jogadores", v => nf(v)]],
   IN: ["no ano", "no tamanho do jogo", "na nota da crítica", "nos votos dos jogadores"],

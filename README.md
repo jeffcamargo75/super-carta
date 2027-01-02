@@ -11,7 +11,7 @@ Cada tema fica na sua pasta e no seu endereço: `paises/` abre em https://jeffca
 
 Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT).
 
-`consoles/` abre em https://jeffcamargo75.github.io/super-carta/consoles/ e usa a mesma conexão (`../paises/net.js` e `../paises/mqtt.min.js`). Tem cartas, regras e telas próprias: são quatro atributos, e no ano vence o jogo mais antigo. As fontes dos números estão em `consoles/cards.js`. Os desenhos em `consoles/img/` são originais, gerados por `consoles/art.py`.
+`consoles/` abre em https://jeffcamargo75.github.io/super-carta/consoles/ e usa a mesma conexão (`../paises/net.js` e `../paises/mqtt.min.js`). Tem cartas, regras e telas próprias: são quatro atributos, e no ano vence o jogo mais antigo. As fontes dos números estão em `consoles/cards.js`. Os desenhos em `consoles/img/` são originais, gerados por `consoles/icones.py`, com o estilo comum de `consoles/icone.py`.
 
 `cidades/` abre em https://jeffcamargo75.github.io/super-carta/cidades/ e traz as capitais dos 32 países do tema Países. Usa a conexão e as regras de `../paises/` (`net.js`, `mqtt.min.js` e `rules.js`): mudar as regras lá muda também aqui. As fontes dos números estão em `cidades/cards.js`, e os desenhos são originais, gerados por `cidades/art.py`.
 
