@@ -15,6 +15,8 @@ Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [M
 
 `cidades/` abre em https://jeffcamargo75.github.io/super-carta/cidades/ e traz as capitais dos 32 países do tema Países. Usa a conexão e as regras de `../paises/` (`net.js`, `mqtt.min.js` e `rules.js`): mudar as regras lá muda também aqui. As fontes dos números estão em `cidades/cards.js`, e os desenhos são originais, gerados por `cidades/art.py`.
 
+`dc/` abre em https://jeffcamargo75.github.io/super-carta/dc/ e traz 32 heróis da DC. Usa a conexão, as regras e a partida de `../paises/`. As fontes dos números estão em `dc/cards.js`. Os desenhos são originais, gerados por `dc/art.py`: objetos e lugares que lembram cada herói, sem logos, uniformes ou arte oficial.
+
 ## Tema novo
 
 Uma pasta com `cards.js`, os desenhos e um `index.html` copiado de `cidades/`. A tela e a partida são comuns (`paises/jogo.js`): a página só chama `jogo({...})` com nome, `MESA` e `GAME` próprios, atributos e imagens. Depois, uma linha em `TEMAS` no `index.html` da raiz, com a mesma `MESA`. Com duas pessoas jogando, a mesa fica trancada e o menu mostra "Ocupado"; os prazos estão no começo de `jogo.js`.
