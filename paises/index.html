@@ -51,15 +51,15 @@ button.row:hover{background:var(--sun)}
 .back,.super{background:#2b3f9e;border:8px solid #fff}
 .back,.super{display:grid;place-items:center}.back svg{width:80%;max-width:170px;height:auto}
 .super img{width:100%;max-width:250px;aspect-ratio:1}
-/* A virada: o verso fecha no próprio eixo e a frente abre no mesmo lugar. */
+/* A virada: a carta fica do mesmo tamanho o tempo todo; o verso só sai da frente, da esquerda para a direita. */
 .turn{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
-.turn>.back{position:absolute;inset:0;transform:scaleX(0);animation:fecha .17s ease-in}.turn>.card:first-child{animation:abre .2s .17s ease-out backwards}
-@keyframes fecha{from{transform:scaleX(1)}}@keyframes abre{from{transform:scaleX(0)}}
+.turn>.back{position:absolute;inset:0;clip-path:inset(0 0 0 100%);pointer-events:none;animation:revela .32s ease-in-out}
+@keyframes revela{from{clip-path:inset(0)}}
 /* partida */
 #game .wrap{max-width:720px;padding-block:10px}
 /* A partida ocupa exatamente a altura da tela: quem cede espaço é a bandeira, e o botão fica sempre à vista. */
 .play{display:flex;flex-direction:column;height:calc(max(100svh,500px) - 20px)}
-.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px}
+.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;height:90px;flex:none}.play .say h2,.play .say p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .play .ghost{flex:none}
 .play .duo{flex:0 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}.play .side{min-height:0}
 .play .card{display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 0 #00344380}
