@@ -10,3 +10,5 @@ Cada tema fica na sua pasta e no seu endereço: `paises/` abre em https://jeffca
 - `index.html`: telas.
 
 Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (MIT). Conexão: [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT).
+
+`consoles/` abre em https://jeffcamargo75.github.io/super-carta/consoles/ e usa a mesma conexão (`../paises/net.js` e `../paises/mqtt.min.js`). Tem cartas, regras e telas próprias: são quatro atributos, e no ano vence o jogo mais antigo. As fontes dos números estão em `consoles/cards.js`. Os desenhos em `consoles/img/` são originais, gerados por `consoles/art.py`.
