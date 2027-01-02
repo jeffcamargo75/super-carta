@@ -38,9 +38,10 @@ function next(s) {
   const f = superFirst(n);
   return f.p === "pick" && f.tb !== null ? pick(f, f.t, f.tb) : f;
 }
-// O computador acerta o melhor atributo da carta dele em cerca de um terço das vezes; no resto, sorteia.
+// O computador joga como uma pessoa: recebe só a própria carta, nunca a do adversário nem a ordem dos montes.
+// Avalia se cada número da carta é alto ou baixo para este baralho, com uma margem de erro, e escolhe o que lhe parece mais forte.
+const GUESS = .5; // tamanho da margem de erro: 0 seria um cálculo perfeito
 function botPick(card) {
-  if (Math.random() < .65) return Math.floor(Math.random() * 4);
-  const score = [0, 1, 2, 3].map(a => CARDS.filter((c, i) => i !== SUPER && duel(card, i, a) === 0).length);
-  return score.indexOf(Math.max(...score));
+  const feel = [0, 1, 2, 3].map(a => CARDS.filter((c, i) => i !== SUPER && duel(card, i, a) === 0).length / SUPER + (Math.random() - .5) * GUESS);
+  return feel.indexOf(Math.max(...feel));
 }
