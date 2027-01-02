@@ -39,7 +39,9 @@ input,select{width:100%;height:48px;border:0;border-radius:12px;padding:0 14px;b
 .card{background:#fff;color:var(--ink);border-radius:16px;padding:7px;box-shadow:0 8px 0 #00344380;text-align:left}
 .card header{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--g);color:#fff;border-radius:10px 10px 0 0;padding:3px 9px;font-size:13px;font-weight:700;min-height:30px}
 .card header b{font:700 20px/1 "Passion One",Impact,sans-serif}
-.card img{display:block;width:calc(100% - 14px);margin:7px auto 0;aspect-ratio:4/3;border:1px solid #06303b}
+/* O espaço da bandeira é reservado antes de a imagem chegar, para a carta nunca mudar de tamanho. */
+.flag{position:relative;width:calc(100% - 14px);aspect-ratio:4/3;margin:7px auto 0}
+.flag img{position:absolute;left:50%;top:0;height:100%;aspect-ratio:4/3;transform:translateX(-50%);border:1px solid #06303b}
 .card h3{font-size:clamp(20px,5.4vw,29px);padding:8px 5px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;flex:none;width:100%;min-height:42px;margin-top:3px;padding:2px 8px;border-radius:8px;background:transparent;color:inherit;font-weight:400;font-size:13px;line-height:1.2;border:0;text-align:left}
 .row b{font-weight:900;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -47,19 +49,22 @@ button.row{background:#e3f6f4}
 button.row:hover{background:var(--sun)}
 .card div.row{box-shadow:0 -1px #06303b1f}.row.on{background:#dfe6e8}.row.win{background:var(--sun)}
 .back,.super{background:#2b3f9e;border:8px solid #fff}
-.card.back img,.card.super img{border:0;margin:auto;aspect-ratio:auto;width:100%;max-width:250px;object-fit:contain}
-.card.back img{width:80%;max-width:170px}
-.flip{animation:flip .35s ease-out}@keyframes flip{from{transform:scaleX(0)}}
+.back,.super{display:grid;place-items:center}.back svg{width:80%;max-width:170px;height:auto}
+.super img{width:100%;max-width:250px;aspect-ratio:1}
+/* A virada: o verso fecha no próprio eixo e a frente abre no mesmo lugar. */
+.turn{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.turn>.back{position:absolute;inset:0;transform:scaleX(0);animation:fecha .17s ease-in}.turn>.card:first-child{animation:abre .2s .17s ease-out backwards}
+@keyframes fecha{from{transform:scaleX(1)}}@keyframes abre{from{transform:scaleX(0)}}
 /* partida */
 #game .wrap{max-width:720px;padding-block:10px}
 /* A partida ocupa exatamente a altura da tela: quem cede espaço é a bandeira, e o botão fica sempre à vista. */
 .play{display:flex;flex-direction:column;height:calc(max(100svh,500px) - 20px)}
-.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:68px}
+.play .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px}
 .play .ghost{flex:none}
 .play .duo{flex:0 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}.play .side{min-height:0}
 .play .card{display:flex;flex-direction:column;min-height:0;box-shadow:0 6px 0 #00344380}
 .play .card header{min-height:26px;flex:none}.play .card h3{flex:none;font-size:clamp(20px,5.4vw,26px);padding:5px 5px 2px}
-.play .card img{flex:0 1 auto;min-height:40px;width:auto;max-width:calc(100% - 14px);align-self:center;margin:6px 0 0}.play .card.super img{max-width:min(100%,250px);margin:auto}.play .card.back img{max-width:min(80%,170px);margin:auto}
+.play .flag{flex:0 1 auto;min-height:40px;margin-top:6px}.play .card.back,.play .card.super{display:grid}
 .play .who{margin-bottom:4px;line-height:1.2}.play .who b{font-size:24px}.play .life{height:18px;margin-bottom:8px;flex:none}
 .play .warn{margin:0 0 8px;padding:6px 12px;font-size:14px;line-height:1.3}
 .play .foot{flex:none;position:sticky;bottom:0;min-height:64px;padding-top:16px}
@@ -118,6 +123,7 @@ const ATTR = [["Área", v => nf(v) + " km²"], ["População", v => nf(v) + " mi
 const IN = ["na área", "na população", "no PIB", "na expectativa de vida", "no ponto mais alto"];
 const HUE = { 1: "#15803d", 2: "#b4234a", 3: "#1d4ed8", 4: "#6d3fc0", 5: "#a8500a", 6: "#8a5a00", 7: "#c2331f", 8: "#0b7285" };
 const GLOBE = `<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff26"/><ellipse cx="50" cy="50" rx="20" ry="44"/><path d="M6 50h88M13 27q37 14 74 0M13 73q37-14 74 0M50 6v88"/></svg>`;
+const BACK = `<div class="card back"><svg role="img" aria-label="Carta virada" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200"><g transform="translate(108 100) scale(1)" stroke="#0d1645" stroke-width="7" stroke-linejoin="round"><rect x="-52" y="-74" width="104" height="148" rx="14" fill="#ff8a1f" transform="rotate(-24) translate(-20 4)"/><rect x="-52" y="-74" width="104" height="148" rx="14" fill="#fff" transform="rotate(-7) translate(-6 0)"/><rect x="-52" y="-74" width="104" height="148" rx="14" fill="#ffd23f" transform="rotate(11) translate(10 2)"/><path d="M10.0 -66.0L27.0 -23.5L72.8 -20.4L37.6 9.0L48.8 53.4L10.0 29.0L-28.8 53.4L-17.6 9.0L-52.8 -20.4L-7.0 -23.5Z" fill="#fff" transform="rotate(11)"/></g></svg></div>`;
 const load = (st, k) => { try { return JSON.parse(st().getItem(k)); } catch { return null; } };
 const save = (st, k, v) => { try { v == null ? st().removeItem(k) : st().setItem(k, JSON.stringify(v)); } catch {} };
 const tab = () => sessionStorage, dev = () => localStorage;
@@ -140,8 +146,9 @@ const names = () => [S.hname, S.gname].map(n => String(n || "Jogador").slice(0, 
 
 function cardHtml(i, o = {}) {
   const [code, iso, name, v] = CARDS[i];
-  if (i === SUPER) return `<article class="card super ${o.flip ? "flip" : ""}"><img src="../logo.svg" alt="Supercarta"></article>`;
-  return `<article class="card ${o.flip ? "flip" : ""}" style="--g:${HUE[code[0]]}"><header><b>${code}</b></header><img src="flags/${iso}.svg" alt=""><h3>${name}</h3>${ATTR.slice(0, o.rows || 5).map(([l, f], a) => {
+  if (o.flip) return `<div class="turn">${cardHtml(i, { ...o, flip: false })}${BACK.replace("<div", `<div aria-hidden="true"`)}</div>`;
+  if (i === SUPER) return `<article class="card super"><img src="../logo.svg" alt="Supercarta"></article>`;
+  return `<article class="card" style="--g:${HUE[code[0]]}"><header><b>${code}</b></header><div class="flag"><img src="flags/${iso}.svg" alt=""></div><h3>${name}</h3>${ATTR.slice(0, o.rows || 5).map(([l, f], a) => {
     const t = o.pick ? "button" : "div";
     return `<${t} class="row ${o.a === a ? (o.win ? "win" : "on") : ""}" ${o.pick ? `id="a${a}" data-a="${a}"` : ""}><span>${l}</span><b>${f(v[a])}</b></${t}>`; }).join("")}</article>`;
 }
@@ -283,7 +290,7 @@ ${won || tie ? "" : `<p class="cont late">Continua? <b id="cd">${count()}</b></p
       const sub = show ? (S.w < 0 ? `As cartas ficam na mesa. A próxima disputa também ${IN[S.a]}.` : sup ? (S.d[1 - S.w].length > 1 ? `A Supercarta vence direto e agora vai para ${S.w === m ? "o monte de " + esc(n[o]) : "o seu monte"}.` : "A Supercarta vence direto.") : S.tb != null ? `Desempate ${IN[S.a]}. Leva também as cartas acumuladas.` : `${ATTR[S.a][0]} decidiu a rodada.`) : pot ? `${pot} cartas acumuladas na mesa.` : `Rodada ${S.r}${S.mode === "quick" ? " de " + QUICK_ROUNDS : ""}`;
       h = `<div class="play"><div class="top"><div class="say" role="status"><h2>${title}</h2><p>${sub}</p></div>${quit}</div>${warn}
 <div class="duo"><div class="side"><div class="who"><span>Você</span><b>${S.d[m].length}</b></div>${life(m)}${cardHtml(S.d[m][0], { pick: !show && mine && !sent, a: show ? S.a : -1, win: S.w === m, flip: flip && !show })}</div>
-<div class="side"><div class="who"><span>${esc(n[o])}</span><b>${S.d[o].length}</b></div>${life(o)}${show ? cardHtml(S.d[o][0], { a: S.a, win: S.w === o, flip }) : `<div class="card back"><img src="../emblema.svg" alt="Carta virada"></div>`}</div></div>
+<div class="side"><div class="who"><span>${esc(n[o])}</span><b>${S.d[o].length}</b></div>${life(o)}${show ? cardHtml(S.d[o][0], { a: S.a, win: S.w === o, flip }) : BACK}</div></div>
 <div class="foot">${show ? `<button id="go" ${ready ? "disabled" : ""}>${ready ? `Esperando ${esc(n[o])}…` : "Continuar"}</button>` : ""}</div></div>`;
     }
   }
@@ -314,6 +321,7 @@ $("create").addEventListener("click", () => {
 $("mode").addEventListener("change", () => { save(dev, "duracao", $("mode").value); save(dev, "duracaoEm", Date.now()); });
 $("solo").addEventListener("click", () => start("solo", deal({ id: rid(), mode: $("mode").value, hname: nick(), gname: "Computador" }), null));
 $("fan").innerHTML = ["in", "us", "br"].map(c => cardHtml(CARDS.findIndex(x => x[1] === c))).join("");
+for (const c of CARDS) new Image().src = c[1] ? `flags/${c[1]}.svg` : "../logo.svg"; // deixa tudo carregado antes da partida
 $("nick").value = load(dev, "nome") || "";
 if (load(dev, "duracao") === "full") $("mode").value = "full";
 if (resume(load(tab, GAME)) && role !== "solo") open();
