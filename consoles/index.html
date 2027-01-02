@@ -109,12 +109,12 @@ button.row:hover{background:var(--sun)}
   <li><h3>O baralho tem 33 cartas</h3>São 8 grupos de 4, de 1A a 8D, mais a Supercarta. Um jogador sorteado recebe 17, e quem recebe 16 começa.</li>
   <li><h3>Na sua vez, toque num atributo</h3>O maior valor vence e leva as duas cartas. Só no ano é diferente: vence o jogo mais antigo. Quem vence escolhe na rodada seguinte.</li>
   <li><h3>Empatou, acumula</h3>As cartas ficam na mesa, e as próximas duas disputam o mesmo atributo. Quem vencer leva tudo.</li>
-  <li><h3>A Supercarta vence sempre</h3>Ela não é um jogo. Quando aparece, o dono leva a rodada sem escolher atributo, e ela vai para o monte do outro.</li></ol>
+  <li><h3>A Supercarta só perde para a letra A</h3>Ela não é um jogo. Quando aparece, ninguém escolhe atributo: ela vence todas as cartas, menos as de 1A a 8A. Quem vence a rodada fica com ela.</li></ol>
   <small>Só entra o primeiro jogo de cada série. Ano: primeiro lançamento no console da carta; Street Fighter é do fliperama, onde nasceu. Tamanho: versão americana do cartucho ou, no PlayStation, os dados do disco sem as faixas de música. Nota da crítica e votos dos jogadores: MobyGames, consultado em janeiro de 2027, somando todas as versões do jogo. Desenhos feitos para este baralho, sem ligação com as marcas dos jogos.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
-<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="rules.js?v=3"></script>
-<script src="../paises/jogo.js?v=1"></script>
+<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="rules.js?v=4"></script>
+<script src="../paises/jogo.js?v=2"></script>
 <script>
 const nf = n => n.toLocaleString("pt-BR");
 const size = k => k < 1024 ? nf(k) + " KB" : nf(Math.round(k / 102.4) / 10) + " MB";

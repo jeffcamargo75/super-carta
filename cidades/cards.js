@@ -39,5 +39,5 @@ const CARDS = [
   ["8D", "Turquia", "Ancara", [5118, 938, 12.6, 414, 4439]],
   ["S", "", "Supercarta", []]
 ];
-// A 33ª carta, a Supercarta, não é uma cidade: vence qualquer carta, sem escolher atributo.
+// A 33ª carta, a Supercarta, não é uma cidade: vence qualquer carta, menos as de letra A, sem escolher atributo.
 const SUPER = CARDS.length - 1;

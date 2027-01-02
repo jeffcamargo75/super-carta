@@ -110,12 +110,12 @@ button.row:hover{background:var(--sun)}
   <li><h3>O baralho tem 33 cartas</h3>São 8 grupos de 4, de 1A a 8D, mais a Supercarta. Um jogador sorteado recebe 17, e quem recebe 16 começa.</li>
   <li><h3>Na sua vez, toque num atributo</h3>O maior valor vence e leva as duas cartas. Quem vence escolhe na rodada seguinte.</li>
   <li><h3>Empatou, acumula</h3>As cartas ficam na mesa, e as próximas duas disputam o mesmo atributo. Quem vencer leva tudo.</li>
-  <li><h3>A Supercarta vence sempre</h3>Ela não é um país. Quando aparece, o dono leva a rodada sem escolher atributo, e ela vai para o monte do outro.</li></ol>
+  <li><h3>A Supercarta só perde para a letra A</h3>Ela não é um país. Quando aparece, ninguém escolhe atributo: ela vence todas as cartas, menos as de 1A a 8A. Quem vence a rodada fica com ela.</li></ol>
   <small>Números do CIA World Factbook: população estimada para 2024 ou 2025, expectativa de vida em 2024, PIB por paridade de poder de compra de 2024 em dólares de 2021 (Coreia do Sul, 2023). A área da França inclui os territórios ultramarinos.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
-<script src="mqtt.min.js"></script><script src="net.js?v=5"></script><script src="cards.js?v=4"></script><script src="rules.js?v=6"></script>
-<script src="jogo.js?v=1"></script>
+<script src="mqtt.min.js"></script><script src="net.js?v=5"></script><script src="cards.js?v=4"></script><script src="rules.js?v=7"></script>
+<script src="jogo.js?v=2"></script>
 <script>
 const nf = n => n.toLocaleString("pt-BR");
 jogo({

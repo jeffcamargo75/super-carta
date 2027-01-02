@@ -37,5 +37,5 @@ const CARDS = [
   ["8D", "PlayStation", "Tekken", [1995, 141312, 84, 68]],
   ["S", "", "Supercarta", []]
 ];
-// A 33ª carta, a Supercarta, não é um jogo: vence qualquer carta, sem escolher atributo.
+// A 33ª carta, a Supercarta, não é um jogo: vence qualquer carta, menos as de letra A, sem escolher atributo.
 const SUPER = CARDS.length - 1;

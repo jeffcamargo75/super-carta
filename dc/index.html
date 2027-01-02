@@ -110,12 +110,12 @@ button.row:hover{background:var(--sun)}
   <li><h3>O baralho tem 33 cartas</h3>São 8 grupos de 4, de 1A a 8D, mais a Supercarta. Um jogador sorteado recebe 17, e quem recebe 16 começa.</li>
   <li><h3>Na sua vez, toque num atributo</h3>O maior valor vence e leva as duas cartas. No ano de estreia, vence o herói mais novo. Quem vence escolhe na rodada seguinte.</li>
   <li><h3>Empatou, acumula</h3>As cartas ficam na mesa, e as próximas duas disputam o mesmo atributo. Quem vencer leva tudo.</li>
-  <li><h3>A Supercarta vence sempre</h3>Ela não é um herói. Quando aparece, o dono leva a rodada sem escolher atributo, e ela vai para o monte do outro.</li></ol>
+  <li><h3>A Supercarta só perde para a letra A</h3>Ela não é um herói. Quando aparece, ninguém escolhe atributo: ela vence todas as cartas, menos as de 1A a 8A. Quem vence a rodada fica com ela.</li></ol>
   <small>Força, velocidade, inteligência e luta vão de 0 a 100 e são estimativas do Superhero Database, um site de fãs: a DC não publica números oficiais. O ano de estreia é o da primeira aparição nos quadrinhos, pela Wikipédia em inglês, consultada em janeiro de 2027. Desenhos próprios. Jogo feito por fã, sem ligação com a DC Comics, dona dos personagens.</small></div></section>
 </main>
 <main id="game" hidden><div class="wrap" id="table"></div></main>
-<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="../paises/rules.js?v=6"></script>
-<script src="../paises/jogo.js?v=1"></script>
+<script src="../paises/mqtt.min.js"></script><script src="../paises/net.js?v=5"></script><script src="cards.js?v=1"></script><script src="../paises/rules.js?v=7"></script>
+<script src="../paises/jogo.js?v=2"></script>
 <script>
 const nota = v => v + " de 100";
 jogo({

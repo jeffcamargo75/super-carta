@@ -4,7 +4,7 @@ Jogo de cartas de países para duas pessoas no navegador. As duas abrem o mesmo 
 
 Cada tema fica na sua pasta e no seu endereço: `paises/` abre em https://jeffcamargo75.github.io/super-carta/paises/. Dentro dela:
 
-- `cards.js`: as 33 cartas (8 grupos de 4, de 1A a 8D, mais a Supercarta, que não é um país e vence sempre). Dados do CIA World Factbook.
+- `cards.js`: as 33 cartas (8 grupos de 4, de 1A a 8D, mais a Supercarta, que não é um país e só perde para as cartas de letra A). Dados do CIA World Factbook.
 - `rules.js`: regras da partida.
 - `net.js`: conexão entre os dois navegadores, cifrada, por retransmissores MQTT públicos (EMQX, Mosquitto e HiveMQ).
 - `index.html`: telas.

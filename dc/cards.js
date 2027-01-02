@@ -38,5 +38,5 @@ const CARDS = [
   ["8D", "Poder curioso", "Homem-Borracha", [63, 23, 50, 56, 1941]],
   ["S", "", "Supercarta", []]
 ];
-// A 33ª carta, a Supercarta, não é um herói: vence qualquer carta, sem escolher atributo.
+// A 33ª carta, a Supercarta, não é um herói: vence qualquer carta, menos as de letra A, sem escolher atributo.
 const SUPER = CARDS.length - 1;

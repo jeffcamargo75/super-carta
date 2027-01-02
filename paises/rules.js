@@ -14,10 +14,12 @@ function duel(c0, c1, a) {
   const x = CARDS[c0][3][a], y = CARDS[c1][3][a];
   return x === y ? -1 : x > y ? 0 : 1;
 }
-// Se a Supercarta está no topo de um dos montes, quem a tem vence a rodada sem escolher atributo.
+// Se a Supercarta está no topo de um dos montes, a rodada se decide sem escolher atributo: ela vence todas as cartas,
+// menos as de letra A (1A a 8A), que vencem dela.
+const beatsSuper = c => CARDS[c][0].endsWith("A");
 function superFirst(s) {
   const own = s.d.findIndex(d => d[0] === SUPER);
-  return own < 0 ? s : { ...s, p: "show", a: null, w: own };
+  return own < 0 ? s : { ...s, p: "show", a: null, w: beatsSuper(s.d[1 - own][0]) ? 1 - own : own };
 }
 function pick(s, who, a) {
   if (s.p !== "pick" || s.t !== who || !Number.isInteger(a) || a < 0 || a > 4) return s;
@@ -25,10 +27,9 @@ function pick(s, who, a) {
 }
 function next(s) {
   if (s.p !== "show") return s;
-  const d = s.d.map(x => x.slice(1)); let won = [s.d[0][0], s.d[1][0], ...s.pot];
+  const d = s.d.map(x => x.slice(1)); const won = [s.d[0][0], s.d[1][0], ...s.pot];
   let pot = won, t = s.t;
-  // Depois de vencer, a Supercarta vai para o fim do monte do adversário. Se ficasse com o dono, ele nunca perderia o jogo.
-  if (won.includes(SUPER) && d[1 - s.w].length) { won = won.filter(c => c !== SUPER); d[1 - s.w].push(SUPER); }
+  // Quem vence leva todas as cartas da rodada, inclusive a Supercarta.
   if (s.w >= 0) { d[s.w].push(...shuffle(won)); pot = []; t = s.w; }
   const n = { ...s, d, pot, t, r: s.r + 1, p: "pick", a: null, w: null, tb: s.w < 0 ? s.a : null };
   if (!d[0].length || !d[1].length || (s.mode === "quick" && s.r >= QUICK_ROUNDS && s.w >= 0))
